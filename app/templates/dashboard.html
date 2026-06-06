@@ -1,0 +1,36 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+<div class="container" style="margin-top: 20px;">
+    <div class="jumbotron">
+        <h1>System Zarządzania Biblioteką</h1>
+        <p>Witaj w panelu administratora. Oto szybki przegląd stanu bazy danych:</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-book"></i> Zasoby</h3>
+                </div>
+                <div class="panel-body">
+                    <h4>Łączna liczba książek w katalogu: <strong>{{ total_books }}</strong></h4>
+                    <p><a class="btn btn-sm btn-info" href="/bookmodelview/list/">Zobacz listę książek &raquo;</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-exchange"></i> Aktywne operacje</h3>
+                </div>
+                <div class="panel-body">
+                    <h4>Książki aktualnie wypożyczone: <strong>{{ active_rentals }}</strong></h4>
+                    <p><a class="btn btn-sm btn-warning" href="/bookrentalmodelview/list/">Zarządzaj wypożyczeniami &raquo;</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

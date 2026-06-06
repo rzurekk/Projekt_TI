@@ -1,8 +1,9 @@
-from flask_appbuilder import ModelView
+from flask_appbuilder import ModelView, BaseView, expose, has_access
 from flask_appbuilder.models.sqla.interface import SQLAInterface
 from flask_appbuilder.charts.views import GroupByChartView
 from .models import Genre, Book, BookRental
 from . import appbuilder, db
+from sqlalchemy import func
 
 class GenreModelView(ModelView):
     datamodel = SQLAInterface(Genre)
@@ -37,12 +38,31 @@ class BookRentalModelView(ModelView):
 class BookStatusChartView(GroupByChartView):
     datamodel = SQLAInterface(Book)
     chart_title = "Books by Status"
-    label_columns = BookModelView.label_columns
+    
+    label_columns = {
+        "status": "Status książki",
+        "id_count": "Liczba książek"
+    }
+    
     group_by_columns = ["status"]
+    search_aggregate_fields = [("id", "count")]
+    chart_type = "pie"
 
+class LibraryDashboardView(BaseView):
+    route_base = "/dashboard"
+    @expose("/list/")
+    @has_access
+    def list(self):
+        session = db.session
+        totalBooks = session.query(func.count(Book.id)).scalar() or 0
+        activeRentals = session.query(func.count(BookRental.id)).filter(BookRental.is_returned == False).scalar() or 0
 
-# db.create_all() is handled by FAB if we follow standard patterns, 
-# but for this script we can just let it be.
+        return self.render_template(
+            "dashboard.html",
+            total_books=totalBooks,
+            active_rentals=activeRentals
+        )
+
 
 appbuilder.add_view(
     GenreModelView, "Genres", icon="fa-tags", category="Catalog"
@@ -55,4 +75,8 @@ appbuilder.add_view(
 )
 appbuilder.add_view(
     BookStatusChartView, "Book Status Chart", icon="fa-pie-chart", category="Analytics"
+)
+
+appbuilder.add_view(
+    LibraryDashboardView, "Dashboard", icon="fa-dashboard", category="Analytics"
 )
