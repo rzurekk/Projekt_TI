@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-06-06 09:55+0200\n"
+"POT-Creation-Date: 2026-06-10 19:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,4 +16,304 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: app/templates/renter_lookup.html:42 app/views.py:17
+msgid "Name"
+msgstr ""
+
+#: app/templates/book_lookup.html:26 app/templates/renter_lookup.html:81
+#: app/views.py:39
+msgid "Title"
+msgstr ""
+
+#: app/templates/book_lookup.html:30 app/views.py:40
+msgid "Author"
+msgstr ""
+
+#: app/templates/book_lookup.html:42 app/views.py:41
+msgid "Genre"
+msgstr ""
+
+#: app/views.py:42
+msgid "Status"
+msgstr ""
+
+#: app/templates/book_lookup.html:38 app/views.py:43
+msgid "ISBN"
+msgstr ""
+
+#: app/templates/book_lookup.html:34 app/views.py:44
+msgid "Internal Book ID"
+msgstr ""
+
+#: app/views.py:45
+msgid "Created By"
+msgstr ""
+
+#: app/views.py:46
+msgid "Created On"
+msgstr ""
+
+#: app/views.py:47
+msgid "Changed By"
+msgstr ""
+
+#: app/views.py:48
+msgid "Changed On"
+msgstr ""
+
+#: app/views.py:59 app/views.py:147
+msgid "Book"
+msgstr ""
+
+#: app/views.py:60
+msgid "Renter"
+msgstr ""
+
+#: app/templates/renter_lookup.html:82 app/views.py:61 app/views.py:148
+msgid "Rental Date"
+msgstr ""
+
+#: app/templates/renter_lookup.html:83 app/views.py:62 app/views.py:149
+msgid "Return Deadline"
+msgstr ""
+
+#: app/views.py:63 app/views.py:150
+msgid "Return Date"
+msgstr ""
+
+#: app/templates/book_lookup.html:68 app/views.py:66
+msgid "Return Book"
+msgstr ""
+
+#: app/views.py:66
+msgid "Are you sure you want to return the selected book(s)?"
+msgstr ""
+
+#: app/views.py:77
+msgid "Selected book(s) returned successfully."
+msgstr ""
+
+#: app/views.py:84 app/views.py:89
+msgid "Books by Status"
+msgstr ""
+
+#: app/views.py:119
+msgid "Card Number"
+msgstr ""
+
+#: app/views.py:120
+msgid "First Name"
+msgstr ""
+
+#: app/views.py:121
+msgid "Last Name"
+msgstr ""
+
+#: app/templates/renter_lookup.html:50 app/views.py:122
+msgid "Email"
+msgstr ""
+
+#: app/templates/renter_lookup.html:54 app/views.py:123
+msgid "Phone"
+msgstr ""
+
+#: app/views.py:124
+msgid "User Account"
+msgstr ""
+
+#: app/views.py:171
+#, python-format
+msgid "Book with internal ID '%(id)s' not found."
+msgstr ""
+
+#: app/views.py:192 app/views.py:251
+#, python-format
+msgid "Book '%(title)s' successfully returned."
+msgstr ""
+
+#: app/views.py:194
+msgid "Book is not currently rented."
+msgstr ""
+
+#: app/views.py:197
+msgid "Book not found."
+msgstr ""
+
+#: app/views.py:227
+#, python-format
+msgid "Renter with Card Number '%(card)s' not found."
+msgstr ""
+
+#: app/views.py:253
+msgid "Book is already returned."
+msgstr ""
+
+#: app/views.py:256
+msgid "Rental record not found."
+msgstr ""
+
+#: app/views.py:261
+msgid "Genres"
+msgstr ""
+
+#: app/views.py:261 app/views.py:264 app/views.py:267
+msgid "Catalog"
+msgstr ""
+
+#: app/views.py:264
+msgid "Books"
+msgstr ""
+
+#: app/templates/book_lookup.html:9 app/views.py:267
+msgid "Book Lookup"
+msgstr ""
+
+#: app/views.py:270 app/views.py:273
+msgid "Renters"
+msgstr ""
+
+#: app/templates/renter_lookup.html:9 app/views.py:273
+msgid "Renter Lookup"
+msgstr ""
+
+#: app/views.py:276 app/views.py:279
+msgid "Rentals"
+msgstr ""
+
+#: app/views.py:279
+msgid "My Rentals"
+msgstr ""
+
+#: app/views.py:282
+msgid "Book Status Chart"
+msgstr ""
+
+#: app/views.py:282 app/views.py:286
+msgid "Analytics"
+msgstr ""
+
+#: app/views.py:286
+msgid "Dashboard"
+msgstr ""
+
+#: app/templates/book_lookup.html:14
+msgid "Internal Book ID (Barcode)"
+msgstr ""
+
+#: app/templates/book_lookup.html:17 app/templates/renter_lookup.html:17
+msgid "Search"
+msgstr ""
+
+#: app/templates/book_lookup.html:22
+msgid "Book Details"
+msgstr ""
+
+#: app/templates/book_lookup.html:46
+msgid "Current Status"
+msgstr ""
+
+#: app/templates/book_lookup.html:49
+msgid "Available"
+msgstr ""
+
+#: app/templates/book_lookup.html:51
+msgid "Rented"
+msgstr ""
+
+#: app/templates/book_lookup.html:62
+msgid "View Rental History"
+msgstr ""
+
+#: app/templates/book_lookup.html:66 app/templates/renter_lookup.html:101
+msgid "Are you sure you want to return this book?"
+msgstr ""
+
+#: app/templates/dashboard.html:6
+msgid "Library Management System"
+msgstr ""
+
+#: app/templates/dashboard.html:7
+msgid "Welcome to the admin panel. Here is a quick overview of the database:"
+msgstr ""
+
+#: app/templates/dashboard.html:14
+msgid "Resources"
+msgstr ""
+
+#: app/templates/dashboard.html:17
+msgid "Total books in the catalog:"
+msgstr ""
+
+#: app/templates/dashboard.html:18
+msgid "View book list"
+msgstr ""
+
+#: app/templates/dashboard.html:26
+msgid "Active operations"
+msgstr ""
+
+#: app/templates/dashboard.html:29
+msgid "Books currently rented:"
+msgstr ""
+
+#: app/templates/dashboard.html:30
+msgid "Manage rentals"
+msgstr ""
+
+#: app/templates/index.html:6
+msgid "Welcome to"
+msgstr ""
+
+#: app/templates/index.html:8
+msgid "Your library management system."
+msgstr ""
+
+#: app/templates/renter_lookup.html:14 app/templates/renter_lookup.html:46
+msgid "Membership Card Number"
+msgstr ""
+
+#: app/templates/renter_lookup.html:25
+msgid "OVERDUE WARNING"
+msgstr ""
+
+#: app/templates/renter_lookup.html:26
+msgid "This renter has books that are overdue!"
+msgstr ""
+
+#: app/templates/renter_lookup.html:38
+msgid "Renter Information"
+msgstr ""
+
+#: app/templates/renter_lookup.html:58
+msgid "Total Rented Books"
+msgstr ""
+
+#: app/templates/renter_lookup.html:62
+msgid "Currently Rented (Not Returned)"
+msgstr ""
+
+#: app/templates/renter_lookup.html:75
+msgid "Books Currently Possessed"
+msgstr ""
+
+#: app/templates/renter_lookup.html:80
+msgid "Internal ID"
+msgstr ""
+
+#: app/templates/renter_lookup.html:84
+msgid "Action"
+msgstr ""
+
+#: app/templates/renter_lookup.html:97
+msgid "OVERDUE"
+msgstr ""
+
+#: app/templates/renter_lookup.html:103
+msgid "Return"
+msgstr ""
+
+#: app/templates/renter_lookup.html:113
+msgid "This renter has no active rentals."
+msgstr ""
 

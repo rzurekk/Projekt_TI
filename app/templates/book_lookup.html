@@ -1,0 +1,79 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+<div class="container" style="margin-top: 20px;">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-search"></i> {{ _("Book Lookup") }}</h3>
+                </div>
+                <div class="panel-body">
+                    <form action="{{ url_for('BookLookupView.search') }}" method="GET" class="form-inline" style="margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label for="internal_id" style="margin-right: 10px;">{{ _("Internal Book ID (Barcode)") }}:</label>
+                            <input type="text" class="form-control" id="internal_id" name="internal_id" value="{{ internal_id or '' }}" placeholder="e.g. LIB-100001" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> {{ _("Search") }}</button>
+                    </form>
+
+                    {% if book %}
+                        <hr>
+                        <h4><i class="fa fa-book"></i> {{ _("Book Details") }}</h4>
+                        <table class="table table-bordered table-striped">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 30%;">{{ _("Title") }}</th>
+                                    <td>{{ book.title }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Author") }}</th>
+                                    <td>{{ book.author }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Internal Book ID") }}</th>
+                                    <td><strong>{{ book.internal_id }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("ISBN") }}</th>
+                                    <td>{{ book.isbn }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Genre") }}</th>
+                                    <td>{{ book.genre }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Current Status") }}</th>
+                                    <td>
+                                        {% if book.status == 'Available' %}
+                                            <span class="label label-success">{{ _("Available") }}</span>
+                                        {% elif book.status == 'Rented' %}
+                                            <span class="label label-danger">{{ _("Rented") }}</span>
+                                        {% else %}
+                                            <span class="label label-warning">{{ book.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="margin-top: 20px; display: flex; gap: 10px;">
+                            <a href="/bookrentalmodelview/list/?_flt_0_book={{ book.id }}&_oc_BookRentalModelView=rental_date&_od_BookRentalModelView=desc" class="btn btn-info">
+                                <i class="fa fa-history"></i> {{ _("View Rental History") }}
+                            </a>
+                            
+                            {% if active_rental %}
+                                <form action="{{ url_for('BookLookupView.return_book', book_id=book.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('{{ _("Are you sure you want to return this book?") }}');">
+                                    <button type="submit" class="btn btn-warning">
+                                        <i class="fa fa-undo"></i> {{ _("Return Book") }}
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

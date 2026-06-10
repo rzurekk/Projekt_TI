@@ -1,0 +1,122 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+<div class="container" style="margin-top: 20px;">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-users"></i> {{ _("Renter Lookup") }}</h3>
+                </div>
+                <div class="panel-body">
+                    <form action="{{ url_for('RenterLookupView.search') }}" method="GET" class="form-inline" style="margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label for="card_number" style="margin-right: 10px;">{{ _("Membership Card Number") }}:</label>
+                            <input type="text" class="form-control" id="card_number" name="card_number" value="{{ card_number or '' }}" placeholder="e.g. CARD-200001" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> {{ _("Search") }}</button>
+                    </form>
+
+                    {% if renter %}
+                        <hr>
+                        
+                        {% if has_overdue %}
+                            <div class="alert alert-danger" style="animation: pulse 1.5s infinite;">
+                                <strong><i class="fa fa-exclamation-triangle"></i> {{ _("OVERDUE WARNING") }}:</strong>
+                                {{ _("This renter has books that are overdue!") }}
+                            </div>
+                            
+                            <style>
+                            @keyframes pulse {
+                                0% { opacity: 1.0; }
+                                50% { opacity: 0.5; }
+                                100% { opacity: 1.0; }
+                            }
+                            </style>
+                        {% endif %}
+
+                        <h4><i class="fa fa-info-circle"></i> {{ _("Renter Information") }}</h4>
+                        <table class="table table-bordered table-striped">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 30%;">{{ _("Name") }}</th>
+                                    <td>{{ renter.first_name }} {{ renter.last_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Membership Card Number") }}</th>
+                                    <td><strong>{{ renter.card_number }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Email") }}</th>
+                                    <td>{{ renter.email }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Phone") }}</th>
+                                    <td>{{ renter.phone or '-' }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Total Rented Books") }}</th>
+                                    <td><span class="label label-info">{{ total_rented }}</span></td>
+                                </tr>
+                                <tr>
+                                    <th>{{ _("Currently Rented (Not Returned)") }}</th>
+                                    <td>
+                                        {% if not_returned > 0 %}
+                                            <span class="label {% if has_overdue %}label-danger{% else %}label-warning{% endif %}">{{ not_returned }}</span>
+                                        {% else %}
+                                            <span class="label label-success">0</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <hr>
+                        <h4><i class="fa fa-book"></i> {{ _("Books Currently Possessed") }}</h4>
+                        {% if active_rentals %}
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>{{ _("Internal ID") }}</th>
+                                        <th>{{ _("Title") }}</th>
+                                        <th>{{ _("Rental Date") }}</th>
+                                        <th>{{ _("Return Deadline") }}</th>
+                                        <th>{{ _("Action") }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for rental in active_rentals %}
+                                        {% set is_overdue = rental.return_deadline < now %}
+                                        <tr class="{% if is_overdue %}danger{% endif %}">
+                                            <td>{{ rental.book.internal_id }}</td>
+                                            <td>{{ rental.book.title }}</td>
+                                            <td>{{ rental.rental_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                            <td style="{% if is_overdue %}color: #d9534f; font-weight: bold; animation: pulse 1.5s infinite;{% endif %}">
+                                                {{ rental.return_deadline.strftime('%Y-%m-%d %H:%M') }}
+                                                {% if is_overdue %}
+                                                    <span class="label label-danger" style="margin-left: 5px;">{{ _("OVERDUE") }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <form action="{{ url_for('RenterLookupView.return_book', rental_id=rental.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('{{ _("Are you sure you want to return this book?") }}');">
+                                                    <button type="submit" class="btn btn-xs btn-warning">
+                                                        <i class="fa fa-undo"></i> {{ _("Return") }}
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <div class="alert alert-success">
+                                <i class="fa fa-check-circle"></i> {{ _("This renter has no active rentals.") }}
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
