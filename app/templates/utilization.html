@@ -1,0 +1,122 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+<div class="container" style="margin-top: 20px;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default" style="border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
+                <div class="panel-heading" style="background-color: #1e293b; color: #f8fafc; padding: 15px;">
+                    <h3 class="panel-title" style="font-size: 18px; font-weight: bold; margin: 0;"><i class="fa fa-pie-chart"></i> {{ _("Book Stock Utilization") }}</h3>
+                </div>
+                <div class="panel-body" style="padding: 20px;">
+                    <!-- Search and Reset form -->
+                    <form method="GET" class="form-inline" style="margin-bottom: 20px;">
+                        <input type="hidden" name="sort" value="{{ sort_by }}">
+                        <input type="hidden" name="order" value="{{ order }}">
+                        <div class="form-group">
+                            <input type="text" name="search" class="form-control" placeholder="{{ _('Search by title...') }}" value="{{ search_query }}">
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> {{ _("Search") }}</button>
+                        {% if search_query %}
+                        <a href="?sort={{ sort_by }}&order={{ order }}" class="btn btn-default">{{ _("Clear") }}</a>
+                        {% endif %}
+                    </form>
+
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <a href="?search={{ search_query }}&sort=title&order={% if sort_by == 'title' and order == 'asc' %}desc{% else %}asc{% endif %}">
+                                        {{ _("Book Title") }}
+                                        {% if sort_by == 'title' %}
+                                            {% if order == 'asc' %}<i class="fa fa-caret-up"></i>{% else %}<i class="fa fa-caret-down"></i>{% endif %}
+                                        {% else %}
+                                            <i class="fa fa-sort text-muted"></i>
+                                        {% endif %}
+                                    </a>
+                                </th>
+                                <th class="text-center">
+                                    <a href="?search={{ search_query }}&sort=rented_copies&order={% if sort_by == 'rented_copies' and order == 'asc' %}desc{% else %}asc{% endif %}">
+                                        {{ _("Rented Copies") }}
+                                        {% if sort_by == 'rented_copies' %}
+                                            {% if order == 'asc' %}<i class="fa fa-caret-up"></i>{% else %}<i class="fa fa-caret-down"></i>{% endif %}
+                                        {% else %}
+                                            <i class="fa fa-sort text-muted"></i>
+                                        {% endif %}
+                                    </a>
+                                </th>
+                                <th class="text-center">
+                                    <a href="?search={{ search_query }}&sort=total_copies&order={% if sort_by == 'total_copies' and order == 'asc' %}desc{% else %}asc{% endif %}">
+                                        {{ _("Total Copies") }}
+                                        {% if sort_by == 'total_copies' %}
+                                            {% if order == 'asc' %}<i class="fa fa-caret-up"></i>{% else %}<i class="fa fa-caret-down"></i>{% endif %}
+                                        {% else %}
+                                            <i class="fa fa-sort text-muted"></i>
+                                        {% endif %}
+                                    </a>
+                                </th>
+                                <th class="text-center">
+                                    <a href="?search={{ search_query }}&sort=utilization&order={% if sort_by == 'utilization' and order == 'asc' %}desc{% else %}asc{% endif %}">
+                                        {{ _("Utilization") }} %
+                                        {% if sort_by == 'utilization' %}
+                                            {% if order == 'asc' %}<i class="fa fa-caret-up"></i>{% else %}<i class="fa fa-caret-down"></i>{% endif %}
+                                        {% else %}
+                                            <i class="fa fa-sort text-muted"></i>
+                                        {% endif %}
+                                    </a>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if items %}
+                                {% for title, total, rented in items %}
+                                <tr>
+                                    <td><a href="/bookmodelview/list/?_flt_1_title={{ title }}"><strong>{{ title }}</strong></a></td>
+                                    <td class="text-center"><span class="label label-warning" style="font-size: 12px;">{{ rented }}</span></td>
+                                    <td class="text-center"><span class="label label-default" style="font-size: 12px; background-color: #4a5568;">{{ total }}</span></td>
+                                    <td class="text-center">
+                                        {% if total > 0 %}
+                                            {% set percent = (rented / total * 100) | round(1) %}
+                                        {% else %}
+                                            {% set percent = 0.0 %}
+                                        {% endif %}
+                                        <span style="font-weight: bold; font-size: 14px; color: #dd6b20;">{{ percent }}%</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted" style="padding: 20px;">{{ _("No utilization records found.") }}</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <!-- Pagination -->
+                    {% if total_pages > 1 %}
+                    <nav class="text-center">
+                        <ul class="pagination" style="margin: 10px 0 0 0;">
+                            <li class="{% if page == 1 %}disabled{% endif %}">
+                                <a href="{% if page > 1 %}?page={{ page - 1 }}&search={{ search_query }}&sort={{ sort_by }}&order={{ order }}{% else %}#{% endif %}" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            {% for p in range(1, total_pages + 1) %}
+                            <li class="{% if p == page %}active{% endif %}">
+                                <a href="?page={{ p }}&search={{ search_query }}&sort={{ sort_by }}&order={{ order }}">{{ p }}</a>
+                            </li>
+                            {% endfor %}
+                            <li class="{% if page == total_pages %}disabled{% endif %}">
+                                <a href="{% if page < total_pages %}?page={{ page + 1 }}&search={{ search_query }}&sort={{ sort_by }}&order={{ order }}{% else %}#{% endif %}" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

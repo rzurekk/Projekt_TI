@@ -55,9 +55,8 @@ def init_db():
                 ("menu_access", "Renter Lookup"),
             ],
             "Renter": [
-                # Viewing own rentals
-                ("can_list", "MyBookRentalModelView"),
-                ("can_show", "MyBookRentalModelView"),
+                # Viewing own dashboard
+                ("can_dashboard", "RenterDashboardView"),
                 ("menu_access", "My Rentals"),
                 ("menu_access", "Rentals"),
             ]

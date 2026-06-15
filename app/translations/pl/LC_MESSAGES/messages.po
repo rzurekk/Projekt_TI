@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-06-10 19:28+0000\n"
+"POT-Creation-Date: 2026-06-15 17:56+0000\n"
 "PO-Revision-Date: 2026-06-06 09:55+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -19,183 +19,320 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app/templates/renter_lookup.html:42 app/views.py:17
+#: app/views.py:17
+msgid "List Genres"
+msgstr "Lista gatunków"
+
+#: app/views.py:18
+msgid "Add Genre"
+msgstr "Dodaj gatunek"
+
+#: app/views.py:19
+msgid "Edit Genre"
+msgstr "Edytuj gatunek"
+
+#: app/views.py:20
+msgid "Show Genre"
+msgstr "Szczegóły gatunku"
+
+#: app/templates/renter_lookup.html:42 app/views.py:22 app/views.py:35
 msgid "Name"
 msgstr "Nazwa"
 
+#: app/views.py:27
+msgid "List Authors"
+msgstr "Lista autorów"
+
+#: app/views.py:28
+msgid "Add Author"
+msgstr "Dodaj autora"
+
+#: app/views.py:29
+msgid "Edit Author"
+msgstr "Edytuj autora"
+
+#: app/views.py:30
+msgid "Show Author"
+msgstr "Szczegóły autora"
+
+#: app/views.py:40
+msgid "List Books"
+msgstr "Lista książek"
+
+#: app/views.py:41
+msgid "Add Book"
+msgstr "Dodaj książkę"
+
+#: app/views.py:42
+msgid "Edit Book"
+msgstr "Edytuj książkę"
+
+#: app/views.py:43
+msgid "Show Book"
+msgstr "Szczegóły książki"
+
 #: app/templates/book_lookup.html:26 app/templates/renter_lookup.html:81
-#: app/views.py:39
+#: app/views.py:61
 msgid "Title"
 msgstr "Tytuł"
 
-#: app/templates/book_lookup.html:30 app/views.py:40
-msgid "Author"
-msgstr "Autor"
+#: app/views.py:62 app/views.py:581
+msgid "Authors"
+msgstr "Autorzy"
 
-#: app/templates/book_lookup.html:42 app/views.py:41
+#: app/templates/book_lookup.html:42 app/views.py:63
 msgid "Genre"
 msgstr "Gatunek"
 
-#: app/views.py:42
+#: app/templates/renter_dashboard.html:77
+#: app/templates/renter_dashboard.html:122 app/views.py:64
 msgid "Status"
 msgstr "Status"
 
-#: app/templates/book_lookup.html:38 app/views.py:43
+#: app/templates/book_lookup.html:38 app/views.py:65
 msgid "ISBN"
 msgstr "ISBN"
 
-#: app/templates/book_lookup.html:34 app/views.py:44
+#: app/templates/book_lookup.html:34 app/views.py:66
 msgid "Internal Book ID"
 msgstr "ID książki"
 
-#: app/views.py:45
+#: app/views.py:67
 msgid "Created By"
 msgstr "Utworzono przez"
 
-#: app/views.py:46
+#: app/views.py:68
 msgid "Created On"
 msgstr "Utworzono dnia"
 
-#: app/views.py:47
+#: app/views.py:69
 msgid "Changed By"
 msgstr "Zmieniono przez"
 
-#: app/views.py:48
+#: app/views.py:70
 msgid "Changed On"
 msgstr "Zmieniono dnia"
 
-#: app/views.py:59 app/views.py:147
-msgid "Book"
-msgstr "Książka"
+#: app/views.py:71
+msgid "Comment"
+msgstr "Komentarz"
 
-#: app/views.py:60
-msgid "Renter"
-msgstr "Czytelnik"
+#: app/views.py:72
+msgid "Retired At"
+msgstr "Data wycofania"
 
-#: app/templates/renter_lookup.html:82 app/views.py:61 app/views.py:148
-msgid "Rental Date"
-msgstr "Data wypożyczenia"
-
-#: app/templates/renter_lookup.html:83 app/views.py:62 app/views.py:149
-msgid "Return Deadline"
-msgstr "Termin zwrotu"
-
-#: app/views.py:63 app/views.py:150
-msgid "Return Date"
-msgstr "Data zwrotu"
-
-#: app/templates/book_lookup.html:68 app/views.py:66
-msgid "Return Book"
-msgstr "Zwróć książkę"
-
-#: app/views.py:66
-msgid "Are you sure you want to return the selected book(s)?"
-msgstr "Czy na pewno chcesz zwrócić wybrane książki?"
-
-#: app/views.py:77
-msgid "Selected book(s) returned successfully."
-msgstr "Wybrane książki zostały pomyślnie zwrócone."
-
-#: app/views.py:84 app/views.py:89
-msgid "Books by Status"
-msgstr "Książki według statusu"
-
-#: app/views.py:119
-msgid "Card Number"
-msgstr "Numer karty"
-
-#: app/views.py:120
-msgid "First Name"
-msgstr "Imię"
-
-#: app/views.py:121
-msgid "Last Name"
-msgstr "Nazwisko"
-
-#: app/templates/renter_lookup.html:50 app/views.py:122
-msgid "Email"
-msgstr "E-mail"
-
-#: app/templates/renter_lookup.html:54 app/views.py:123
-msgid "Phone"
-msgstr "Telefon"
-
-#: app/views.py:124
-msgid "User Account"
-msgstr "Konto użytkownika"
-
-#: app/views.py:171
-#, python-format
-msgid "Book with internal ID '%(id)s' not found."
-msgstr "Książka o wewnętrznym ID '%(id)s' nie została znaleziona."
-
-#: app/views.py:192 app/views.py:251
+#: app/views.py:88 app/views.py:511 app/views.py:568
 #, python-format
 msgid "Book '%(title)s' successfully returned."
 msgstr "Książka '%(title)s' została pomyślnie zwrócona."
 
-#: app/views.py:194
+msgid "Rental not found or already returned."
+msgstr "Wypożyczenie nie zostało znalezione lub książka została już zwrócona."
+
+#: app/templates/book_lookup.html:68 app/templates/rental_show.html:10
+#: app/views.py:93
+msgid "Return Book"
+msgstr "Zwróć książkę"
+
+#: app/views.py:93
+msgid "Are you sure you want to return the selected book(s)?"
+msgstr "Czy na pewno chcesz zwrócić wybrane książki?"
+
+#: app/views.py:102
+msgid "Selected book(s) returned successfully."
+msgstr "Wybrane książki zostały pomyślnie zwrócone."
+
+#: app/views.py:108
+msgid "List Rentals"
+msgstr "Lista wypożyczeń"
+
+#: app/views.py:109
+msgid "Add Rental"
+msgstr "Dodaj wypożyczenie"
+
+#: app/views.py:110
+msgid "Edit Rental"
+msgstr "Edytuj wypożyczenie"
+
+#: app/views.py:111
+msgid "Show Rental"
+msgstr "Szczegóły wypożyczenia"
+
+#: app/views.py:117 app/views.py:146 app/views.py:162 app/views.py:423
+msgid "Book"
+msgstr "Książka"
+
+#: app/views.py:118 app/views.py:147 app/views.py:163
+msgid "Renter"
+msgstr "Czytelnik"
+
+#: app/templates/renter_dashboard.html:75
+#: app/templates/renter_dashboard.html:120 app/templates/renter_lookup.html:82
+#: app/views.py:119 app/views.py:148 app/views.py:164 app/views.py:424
+msgid "Rental Date"
+msgstr "Data wypożyczenia"
+
+#: app/templates/renter_dashboard.html:76 app/templates/renter_lookup.html:83
+#: app/views.py:120 app/views.py:149 app/views.py:165 app/views.py:425
+msgid "Return Deadline"
+msgstr "Termin zwrotu"
+
+#: app/views.py:121 app/views.py:426
+msgid "Return Date"
+msgstr "Data zwrotu"
+
+#: app/views.py:138
+msgid "List Overdue Rentals"
+msgstr "Lista zaległych wypożyczeń"
+
+#: app/views.py:139
+msgid "Show Overdue Rental"
+msgstr "Szczegóły zaległego wypożyczenia"
+
+#: app/views.py:154
+msgid "List Active Rentals"
+msgstr "Lista aktywnych wypożyczeń"
+
+#: app/views.py:155
+msgid "Show Active Rental"
+msgstr "Szczegóły aktywnego wypożyczenia"
+
+#: app/views.py:174 app/views.py:179
+msgid "Books by Status"
+msgstr "Książki według statusu"
+
+#: app/views.py:383
+msgid "List Renters"
+msgstr "Lista czytelników"
+
+#: app/views.py:384
+msgid "Add Renter"
+msgstr "Dodaj czytelnika"
+
+#: app/views.py:385
+msgid "Edit Renter"
+msgstr "Edytuj czytelnika"
+
+#: app/views.py:386
+msgid "Show Renter"
+msgstr "Szczegóły czytelnika"
+
+#: app/templates/dashboard.html:179 app/templates/dashboard.html:220
+#: app/templates/overdue_renters.html:40 app/templates/renter_dashboard.html:37
+#: app/views.py:393
+msgid "Card Number"
+msgstr "Numer karty"
+
+#: app/views.py:394
+msgid "First Name"
+msgstr "Imię"
+
+#: app/views.py:395
+msgid "Last Name"
+msgstr "Nazwisko"
+
+#: app/templates/renter_lookup.html:50 app/views.py:396
+msgid "Email"
+msgstr "E-mail"
+
+#: app/templates/renter_dashboard.html:41 app/templates/renter_lookup.html:54
+#: app/views.py:397
+msgid "Phone"
+msgstr "Telefon"
+
+#: app/views.py:398
+msgid "User Account"
+msgstr "Konto użytkownika"
+
+#: app/views.py:414
+msgid "List My Rentals"
+msgstr "Lista moich wypożyczeń"
+
+#: app/views.py:415
+msgid "Show My Rental"
+msgstr "Szczegóły mojego wypożyczenia"
+
+#: app/views.py:439
+msgid "You do not have a Renter profile linked to your user account."
+msgstr "Twój profil użytkownika nie jest powiązane z żadnym profilem czytelnika."
+
+#: app/views.py:492
+#, python-format
+msgid "Book with internal ID '%(id)s' not found."
+msgstr "Książka o wewnętrznym ID '%(id)s' nie została znaleziona."
+
+#: app/views.py:513
 msgid "Book is not currently rented."
 msgstr "Książka nie jest obecnie wypożyczona."
 
-#: app/views.py:197
+#: app/views.py:516
 msgid "Book not found."
 msgstr "Książka nie została znaleziona."
 
-#: app/views.py:227
+#: app/views.py:546
 #, python-format
 msgid "Renter with Card Number '%(card)s' not found."
 msgstr "Czytelnik o numerze karty '%(card)s' nie został znaleziony."
 
-#: app/views.py:253
+#: app/views.py:570
 msgid "Book is already returned."
 msgstr "Książka została już zwrócona."
 
-#: app/views.py:256
+#: app/views.py:573
 msgid "Rental record not found."
 msgstr "Nie znaleziono rekordu wypożyczenia."
 
-#: app/views.py:261
+#: app/views.py:578
 msgid "Genres"
 msgstr "Gatunki"
 
-#: app/views.py:261 app/views.py:264 app/views.py:267
+#: app/views.py:578 app/views.py:581 app/views.py:584 app/views.py:587
 msgid "Catalog"
 msgstr "Katalog"
 
-#: app/views.py:264
+#: app/views.py:584
 msgid "Books"
 msgstr "Książki"
 
-#: app/templates/book_lookup.html:9 app/views.py:267
+#: app/templates/book_lookup.html:9 app/views.py:587
 msgid "Book Lookup"
 msgstr "Wyszukiwanie książek"
 
-#: app/views.py:270 app/views.py:273
+#: app/views.py:590 app/views.py:593
 msgid "Renters"
 msgstr "Czytelnicy"
 
-#: app/templates/renter_lookup.html:9 app/views.py:273
+#: app/templates/renter_lookup.html:9 app/views.py:593
 msgid "Renter Lookup"
 msgstr "Wyszukiwanie czytelników"
 
-#: app/views.py:276 app/views.py:279
+#: app/views.py:596 app/views.py:599 app/views.py:602 app/views.py:605
+#: app/views.py:619
 msgid "Rentals"
 msgstr "Wypożyczenia"
 
-#: app/views.py:279
-msgid "My Rentals"
-msgstr "Moje wypożyczenia"
+#: app/templates/dashboard.html:29 app/templates/renter_dashboard.html:55
+#: app/views.py:599
+msgid "Active Rentals"
+msgstr "Aktywne wypożyczenia"
 
-#: app/views.py:282
-msgid "Book Status Chart"
-msgstr "Wykres statusu książek"
+#: app/templates/dashboard.html:43 app/templates/dashboard.html:53
+#: app/views.py:602
+msgid "Overdue Rentals"
+msgstr "Zaległe wypożyczenia"
 
-#: app/views.py:282 app/views.py:286
+msgid "My Dashboard"
+msgstr "Mój pulpit"
+
+#: app/views.py:612 app/views.py:622 app/views.py:626
 msgid "Analytics"
 msgstr "Analityka"
 
-#: app/views.py:286
+#: app/views.py:622
+msgid "Book Status Chart"
+msgstr "Wykres statusu książek"
+
+#: app/views.py:626
 msgid "Dashboard"
 msgstr "Panel główny"
 
@@ -203,13 +340,18 @@ msgstr "Panel główny"
 msgid "Internal Book ID (Barcode)"
 msgstr "Kod kreskowy / ID książki"
 
-#: app/templates/book_lookup.html:17 app/templates/renter_lookup.html:17
+#: app/templates/book_lookup.html:17 app/templates/overdue_renters.html:19
+#: app/templates/renter_lookup.html:17 app/templates/utilization.html:19
 msgid "Search"
 msgstr "Szukaj"
 
 #: app/templates/book_lookup.html:22
 msgid "Book Details"
 msgstr "Szczegóły książki"
+
+#: app/templates/book_lookup.html:30
+msgid "Author"
+msgstr "Autor"
 
 #: app/templates/book_lookup.html:46
 msgid "Current Status"
@@ -231,37 +373,111 @@ msgstr "Zobacz historię wypożyczeń"
 msgid "Are you sure you want to return this book?"
 msgstr "Czy na pewno chcesz zwrócić tę książkę?"
 
-#: app/templates/dashboard.html:6
-msgid "Library Management System"
-msgstr "System Zarządzania Biblioteką"
+#: app/templates/dashboard.html:16
+msgid "Total Books"
+msgstr "Łączna liczba książek"
 
-#: app/templates/dashboard.html:7
-msgid "Welcome to the admin panel. Here is a quick overview of the database:"
-msgstr "Witaj w panelu administratora. Oto szybki przegląd stanu bazy danych:"
+#: app/templates/dashboard.html:20
+msgid "View Catalog"
+msgstr "Zobacz katalog"
 
-#: app/templates/dashboard.html:14
-msgid "Resources"
-msgstr "Zasoby"
-
-#: app/templates/dashboard.html:17
-msgid "Total books in the catalog:"
-msgstr "Łączna liczba książek w katalogu:"
-
-#: app/templates/dashboard.html:18
-msgid "View book list"
-msgstr "Zobacz listę książek"
-
-#: app/templates/dashboard.html:26
-msgid "Active operations"
+#: app/templates/dashboard.html:33
+msgid "Active Operations"
 msgstr "Aktywne operacje"
 
-#: app/templates/dashboard.html:29
-msgid "Books currently rented:"
-msgstr "Książki aktualnie wypożyczone:"
+#: app/templates/dashboard.html:47
+msgid "Resolve Overdue"
+msgstr "Rozwiąż zaległości"
 
-#: app/templates/dashboard.html:30
-msgid "Manage rentals"
-msgstr "Zarządzaj wypożyczeniami"
+#: app/templates/dashboard.html:57
+msgid "All Clean"
+msgstr "Brak zaległości"
+
+#: app/templates/dashboard.html:67
+msgid "Retired Books"
+msgstr "Książki wycofane"
+
+#: app/templates/dashboard.html:71
+msgid "Out of circulation"
+msgstr "Wycofane z obiegu"
+
+#: app/templates/dashboard.html:83
+msgid "Most Borrowed Books (Top 10)"
+msgstr "Najczęściej wypożyczane (Top 10)"
+
+#: app/templates/dashboard.html:91 app/templates/dashboard.html:127
+#: app/templates/renter_dashboard.html:74
+#: app/templates/renter_dashboard.html:119 app/templates/utilization.html:30
+msgid "Book Title"
+msgstr "Tytuł książki"
+
+#: app/templates/dashboard.html:92
+msgid "Rent Count"
+msgstr "Liczba wypożyczeń"
+
+#: app/templates/dashboard.html:108
+msgid "No borrow transactions recorded yet."
+msgstr "Brak zarejestrowanych wypożyczeń."
+
+#: app/templates/dashboard.html:119
+msgid "Rented Copies / Total Stock Proportion (Top 10)"
+msgstr "Proporcja wypożyczonych kopii do magazynu (Top 10)"
+
+#: app/templates/dashboard.html:128
+msgid "Rented / Total Stock"
+msgstr "Wypożyczone / Razem"
+
+#: app/templates/dashboard.html:129 app/templates/utilization.html:60
+msgid "Utilization"
+msgstr "Użycie"
+
+#: app/templates/dashboard.html:153
+msgid "No copies are currently checked out."
+msgstr "Żadne książki nie są obecnie wypożyczone."
+
+#: app/templates/dashboard.html:158
+msgid "View Full Stock Utilization List"
+msgstr "Zobacz pełną listę wykorzystania zasobów"
+
+#: app/templates/dashboard.html:170
+msgid "Top Active Renters (Top 10)"
+msgstr "Najaktywniejsi czytelnicy (Top 10)"
+
+#: app/templates/dashboard.html:178 app/templates/dashboard.html:219
+#: app/templates/overdue_renters.html:30
+msgid "Renter Name"
+msgstr "Imię i nazwisko"
+
+#: app/templates/dashboard.html:180
+msgid "Active Checkouts"
+msgstr "Aktywne wypożyczenia"
+
+#: app/templates/dashboard.html:197
+msgid "No active rentals currently."
+msgstr "Brak aktywnych wypożyczeń."
+
+#: app/templates/dashboard.html:202
+msgid "View All Renters"
+msgstr "Zobacz wszystkich czytelników"
+
+#: app/templates/dashboard.html:211
+msgid "Renters with Overdue Books (Top 10)"
+msgstr "Czytelnicy z zaległymi książkami (Top 10)"
+
+msgid "Overdue Books"
+msgstr "Zaległe książki"
+
+#: app/templates/dashboard.html:230 app/templates/overdue_renters.html:67
+msgid "Overdue"
+msgstr "Zaległe"
+
+#: app/templates/dashboard.html:238
+msgid "Excellent! No renters have overdue books."
+msgstr "Świetnie! Brak czytelników z zaległymi książkami."
+
+#: app/templates/dashboard.html:243
+msgid "View Full Overdue Renters List"
+msgstr "Zobacz pełną listę czytelników z zaległościami"
 
 #: app/templates/index.html:6
 msgid "Welcome to"
@@ -270,6 +486,82 @@ msgstr "Witamy w"
 #: app/templates/index.html:8
 msgid "Your library management system."
 msgstr "Twój system zarządzania biblioteką."
+
+msgid "Renters with Overdue Books"
+msgstr "Czytelnicy z zaległymi książkami"
+
+#: app/templates/overdue_renters.html:17
+msgid "Search name or card number..."
+msgstr "Szukaj po imieniu lub numerze karty..."
+
+#: app/templates/overdue_renters.html:21 app/templates/utilization.html:21
+msgid "Clear"
+msgstr "Wyczyść"
+
+msgid "No renters with overdue books found."
+msgstr "Nie znaleziono czytelników z zaległymi książkami."
+
+msgid "OVERDUE NOTICE"
+msgstr "OSTRZEŻENIE O ZALEGŁOŚCIACH"
+
+#: app/templates/renter_dashboard.html:8
+msgid "You have library books that are overdue! Please return them as soon as possible to avoid penalties."
+msgstr "Posiadasz książki biblioteczne, których termin zwrotu minął! Prosimy o ich jak najszybszy zwrot, aby uniknąć kar."
+
+#: app/templates/renter_dashboard.html:25
+msgid "My Library Card"
+msgstr "Moja Karta Biblioteczna"
+
+#: app/templates/renter_dashboard.html:51
+msgid "All-Time Rented"
+msgstr "Łącznie wypożyczonych"
+
+#: app/templates/renter_dashboard.html:67
+msgid "Books Currently in My Possession"
+msgstr "Książki obecnie w moim posiadaniu"
+
+#: app/templates/renter_dashboard.html:91 app/templates/renter_lookup.html:97
+msgid "OVERDUE"
+msgstr "ZALEGŁE"
+
+msgid "Active"
+msgstr "Aktywne"
+
+#: app/templates/renter_dashboard.html:103
+msgid "You have no active rentals. All books are returned!"
+msgstr ""
+"Nie posiadasz obecnie żadnych aktywnych wypożyceń. Wszystkie książki "
+"zostały zwrócone!"
+
+#: app/templates/renter_dashboard.html:112
+msgid "My Reading History (Returned Books)"
+msgstr "Moja historia czytelnicza (Książki zwrócone)"
+
+msgid "Returned Date"
+msgstr "Data zwrotu"
+
+#: app/templates/renter_dashboard.html:131
+msgid "Returned"
+msgstr "Zwrócono"
+
+#: app/templates/renter_dashboard.html:139
+msgid "No past rental history found."
+msgstr "Nie znaleziono historii wypożyczeń."
+
+#: app/templates/renter_dashboard_empty.html:11
+msgid "Profile Not Linked"
+msgstr "Profil niepowiązany"
+
+#: app/templates/renter_dashboard_empty.html:13
+msgid ""
+"Your user account is not linked to any library membership card. Please "
+"contact a library worker to link your profile."
+msgstr ""
+"Twoje konto użytkownika nie jest powiązane z żadną kartą biblioteczną. "
+"Skontaktuj się z pracownikiem biblioteki, aby powiązać profil."
+
+msgid "Go Home"
+msgstr "Strona główna"
 
 #: app/templates/renter_lookup.html:14 app/templates/renter_lookup.html:46
 msgid "Membership Card Number"
@@ -307,10 +599,6 @@ msgstr "ID książki"
 msgid "Action"
 msgstr "Akcja"
 
-#: app/templates/renter_lookup.html:97
-msgid "OVERDUE"
-msgstr "ZALEGŁE"
-
 #: app/templates/renter_lookup.html:103
 msgid "Return"
 msgstr "Zwróć"
@@ -319,15 +607,69 @@ msgstr "Zwróć"
 msgid "This renter has no active rentals."
 msgstr "Ten czytelnik nie posiada żadnych aktywnych wypożyceń."
 
-#~ msgid "Book Status"
-#~ msgstr "Status książki"
+#: app/templates/utilization.html:9
+msgid "Book Stock Utilization"
+msgstr "Wykorzystanie zasobów"
 
-#~ msgid "Number of Books"
-#~ msgstr "Liczba książek"
+msgid "Search by title..."
+msgstr "Szukaj po tytule..."
 
-#~ msgid "User"
-#~ msgstr "Użytkownik"
+msgid "Rented Copies"
+msgstr "Wypożyczone kopie"
 
-#~ msgid "Is Returned"
-#~ msgstr "Zwrócono"
+#: app/templates/utilization.html:50
+msgid "Total Copies"
+msgstr "Łączna liczba kopii"
+
+#: app/templates/utilization.html:89
+msgid "No utilization records found."
+msgstr "Nie znaleziono danych o wykorzystaniu zasobów."
+
+#~ msgid "My Rentals"
+#~ msgstr "Moje wypożyczenia"
+
+#~ msgid "Library Management System"
+#~ msgstr "System Zarządzania Biblioteką"
+
+#~ msgid "Welcome to the admin panel. Here is a quick overview of the database:"
+#~ msgstr "Witaj w panelu administratora. Oto szybki przegląd stanu bazy danych:"
+
+#~ msgid "Resources"
+#~ msgstr "Zasoby"
+
+#~ msgid "Total books in the catalog:"
+#~ msgstr "Łączna liczba książek w katalogu:"
+
+#~ msgid "View book list"
+#~ msgstr "Zobacz listę książek"
+
+#~ msgid "Active operations"
+#~ msgstr "Aktywne operacje"
+
+#~ msgid "Books currently rented:"
+#~ msgstr "Książki aktualnie wypożyczone:"
+
+#~ msgid "Manage rentals"
+#~ msgstr "Zarządzaj wypożyczeniami"
+
+#~ msgid "Action Required"
+#~ msgstr "Wymagane działanie"
+
+#~ msgid "All clean"
+#~ msgstr "Brak zaległości"
+
+#~ msgid "Book Stock Utilization Details"
+#~ msgstr "Szczegóły wykorzystania zasobów"
+
+#~ msgid "Overdue Renters Summary"
+#~ msgstr "Czytelnicy z zaległościami"
+
+#~ msgid "Overdue Renter Details"
+#~ msgstr "Szczegóły czytelnika z zaległościami"
+
+#~ msgid "Stock Utilization"
+#~ msgstr "Wykorzystanie zasobów"
+
+#~ msgid "Overdue Renters"
+#~ msgstr "Czytelnicy z zaległościami"
 

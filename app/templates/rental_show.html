@@ -1,0 +1,14 @@
+{% extends "appbuilder/general/model/show.html" %}
+
+{% block show_form %}
+    {{ super() }}
+    
+    {% set item = baseview.datamodel.get(pk) %}
+    {% if item and not item.return_date %}
+        <div style="margin-top: 20px; margin-bottom: 20px; text-align: left; padding-left: 15px;">
+            <a href="{{ url_for(baseview.endpoint + '.return_single_book', pk=pk) }}" class="btn btn-success btn-lg">
+                <i class="fa fa-undo"></i> {{ _("Return Book") }}
+            </a>
+        </div>
+    {% endif %}
+{% endblock %}

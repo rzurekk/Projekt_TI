@@ -7,4 +7,6 @@ requires-python = ">=3.12"
 dependencies = [
     "faker>=40.22.0",
     "flask-appbuilder>=5.2.1",
+    "flask-migrate>=4.0.7",
+    "gunicorn>=26.0.0",
 ]

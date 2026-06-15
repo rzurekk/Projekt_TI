@@ -5,7 +5,7 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 CSRF_ENABLED = False
 SECRET_KEY = "this-is-a-secret-key"
 
-SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(basedir, "app.db")
+SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or ("sqlite:///" + os.path.join(basedir, "app.db"))
 SQLALCHEMY_TRACK_MODIFICATIONS = False
 APP_NAME = "Booktokex Polska Sp. z o.o. Sp. K."
 APP_THEME = "cyborg.css"

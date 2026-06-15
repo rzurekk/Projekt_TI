@@ -21,59 +21,69 @@ def seed_data():
         admin_user = db.session.query(appbuilder.sm.user_model).first()
         g.user = admin_user
 
-        # 1. Seed Genres
-        genre_names = ["Science Fiction", "Biography", "Fantasy", "Mystery", "History", "Classics", "Poetry"]
-        genres = []
-        for name in genre_names:
-            genre = db.session.query(Genre).filter_by(name=name).first()
+        # 1. Define classic books library
+        classic_books_data = [
+            {"title": "The Hobbit", "author": "J.R.R. Tolkien", "genre": "Fantasy"},
+            {"title": "The Lord of the Rings", "author": "J.R.R. Tolkien", "genre": "Fantasy"},
+            {"title": "To Kill a Mockingbird", "author": "Harper Lee", "genre": "Classics"},
+            {"title": "1984", "author": "George Orwell", "genre": "Science Fiction"},
+            {"title": "Animal Farm", "author": "George Orwell", "genre": "Classics"},
+            {"title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "genre": "Classics"},
+            {"title": "The Catcher in the Rye", "author": "J.D. Salinger", "genre": "Classics"},
+            {"title": "One Hundred Years of Solitude", "author": "Gabriel García Márquez", "genre": "Fantasy"},
+            {"title": "A Brief History of Time", "author": "Stephen Hawking", "genre": "Biography"},
+            {"title": "The Diary of a Young Girl", "author": "Anne Frank", "genre": "Biography"},
+            {"title": "Pride and Prejudice", "author": "Jane Austen", "genre": "Classics"},
+            {"title": "The Sherlock Holmes Chronicles", "author": "Arthur Conan Doyle", "genre": "Mystery"},
+            {"title": "Murder on the Orient Express", "author": "Agatha Christie", "genre": "Mystery"},
+            {"title": "The Silent Patient", "author": "Alex Michaelides", "genre": "Mystery"},
+            {"title": "Sapiens: A Brief History of Humankind", "author": "Yuval Noah Harari", "genre": "History"},
+        ]
+
+        # 2. Seed Genres & Authors from our classic list
+        for item in classic_books_data:
+            # Genre
+            genre = db.session.query(Genre).filter_by(name=item["genre"]).first()
             if not genre:
-                genre = Genre(name=name)
+                genre = Genre(name=item["genre"])
                 db.session.add(genre)
-                logger.info(f"Added genre: {name}")
-            genres.append(genre)
+            # Author
+            author = db.session.query(Author).filter_by(name=item["author"]).first()
+            if not author:
+                author = Author(name=item["author"])
+                db.session.add(author)
         db.session.commit()
 
-        # Refresh genres from DB
-        genres = db.session.query(Genre).all()
-
-        # 1.5 Seed Authors
-        author_count = db.session.query(Author).count()
-        if author_count < 15:
-            authors_needed = 15 - author_count
-            logger.info(f"Seeding {authors_needed} authors...")
-            for _ in range(authors_needed):
-                author = Author(name=fake.name())
-                db.session.add(author)
-            db.session.commit()
-
-        # Refresh all authors from DB
-        all_authors = db.session.query(Author).all()
-
-        # 2. Seed Books
+        # 3. Seed multiple copies of the same books
         book_count = db.session.query(Book).count()
-
-        if book_count < 50:
-            books_needed = 50 - book_count
-            logger.info(f"Seeding {books_needed} books...")
-            for i in range(books_needed):
-                title = fake.sentence(nb_words=random.randint(2, 5)).rstrip(".")
-                isbn = fake.isbn13()
-                internal_id = f"LIB-{100000 + book_count + i}"
-                genre = random.choice(genres)
-                book_authors = random.sample(all_authors, k=random.randint(1, 3))
-                book = Book(
-                    title=title,
-                    authors=book_authors,
-                    isbn=isbn,
-                    internal_id=internal_id,
-                    genre=genre,
-                    status="Available",
-                    created_by=admin_user,
-                    changed_by=admin_user
-                )
-                db.session.add(book)
+        if book_count == 0:
+            logger.info("Seeding multiple copies of classic books...")
+            copy_index = 0
+            for book_def in classic_books_data:
+                # Fetch genre and author objects
+                genre = db.session.query(Genre).filter_by(name=book_def["genre"]).first()
+                author = db.session.query(Author).filter_by(name=book_def["author"]).first()
+                
+                # Explicitly seed 3 to 7 copies for each title to ensure multiple copies exist
+                num_copies = random.randint(3, 7)
+                for _ in range(num_copies):
+                    isbn = fake.unique.isbn13()
+                    internal_id = f"LIB-{100000 + copy_index}"
+                    copy_index += 1
+                    
+                    book = Book(
+                        title=book_def["title"],
+                        authors=[author],
+                        isbn=isbn,
+                        internal_id=internal_id,
+                        genre=genre,
+                        comment="Initial seed copy",
+                        created_by=admin_user,
+                        changed_by=admin_user
+                    )
+                    db.session.add(book)
             db.session.commit()
-            logger.info("Books seeded successfully.")
+            logger.info(f"Books seeded successfully. Total copies created: {copy_index}")
 
         # Refresh all books from DB
         all_books = db.session.query(Book).all()
@@ -84,9 +94,55 @@ def seed_data():
             logger.error("Renter role not found. Please run init.sh first!")
             return
 
+        worker_role = appbuilder.sm.find_role("Worker")
+        if not worker_role:
+            logger.error("Worker role not found. Please run init.sh first!")
+            return
+
+        # Seed static Worker user account
+        static_worker_user = appbuilder.sm.find_user(username="worker")
+        if not static_worker_user:
+            static_worker_user = appbuilder.sm.add_user(
+                username="worker",
+                first_name="John",
+                last_name="Worker",
+                email="worker@library.org",
+                role=worker_role,
+                password="worker"
+            )
+            logger.info("Created static Worker user account.")
+
+        # Seed static Renter user account
+        static_renter_user = appbuilder.sm.find_user(username="renter")
+        if not static_renter_user:
+            static_renter_user = appbuilder.sm.add_user(
+                username="renter",
+                first_name="Jane",
+                last_name="Renter",
+                email="renter@library.org",
+                role=renter_role,
+                password="renter"
+            )
+            logger.info("Created static Renter user account.")
+
+        # Seed static Renter profile
+        static_renter = db.session.query(Renter).filter_by(email="renter@library.org").first()
+        if not static_renter:
+            static_renter = Renter(
+                first_name="Jane",
+                last_name="Renter",
+                email="renter@library.org",
+                phone="123-456-7890",
+                card_number="CARD-STATIC-111",
+                user=static_renter_user
+            )
+            db.session.add(static_renter)
+            db.session.commit()
+            logger.info("Created static Renter profile.")
+
         # 4. Seed 10 Renters
         logger.info("Seeding 10 Renters...")
-        renters = []
+        renters = [static_renter] if static_renter else []
         for i in range(10):
             first_name = fake.first_name()
             last_name = fake.last_name()
@@ -173,11 +229,6 @@ def seed_data():
 
                 if not return_date:
                     actively_rented_books.add(book.id)
-                    book.status = "Rented"
-                else:
-                    # If it is returned and wasn't marked rented by another active rental
-                    if book.id not in actively_rented_books:
-                        book.status = "Available"
 
         db.session.commit()
         logger.info("Database seeding completed successfully.")

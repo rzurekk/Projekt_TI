@@ -1,0 +1,27 @@
+# Ignore python virtual environment
+.venv/
+venv/
+ENV/
+
+# Ignore local database
+*.db
+*.sqlite
+
+# Ignore compiled python files
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore git and IDE configurations
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+.DS_Store
+
+# Ignore logs and documentation
+*.log
+README.md
+docs/
